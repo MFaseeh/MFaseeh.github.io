@@ -370,6 +370,33 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
   a{color:#000 !important;text-decoration:none;}
   .project-card:hover,.feat-card:hover{transform:none;}
 }
+
+/* ALL PUBLICATIONS TOGGLE */
+.allpubs-toggle-wrap{display:flex;justify-content:center;margin:2.75rem 0 1.5rem;}
+.allpubs-btn{display:inline-flex;align-items:center;gap:0.5rem;font:600 0.95rem/1 inherit;font-family:inherit;letter-spacing:0.02em;color:#fff;background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%);border:none;border-radius:999px;padding:0.9rem 1.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,0.28);transition:transform 0.15s,box-shadow 0.2s;}
+.allpubs-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,99,235,0.35);}
+.allpubs-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:3px;}
+.allpubs-count{opacity:0.75;font-weight:500;}
+.allpubs-arrow{display:inline-block;transition:transform 0.2s;}
+.allpubs-btn.open .allpubs-arrow{transform:rotate(180deg);}
+#all-pubs[hidden]{display:none;}
+/* COMPACT CONTACT */
+#contact .section-wrap{padding-top:3rem;padding-bottom:3rem;}
+#contact .section-header{margin-bottom:1.5rem;}
+#contact .contact-grid{grid-template-columns:0.9fr 1.1fr;gap:2.5rem;align-items:center;}
+#contact .contact-desc{font-size:0.95rem;line-height:1.7;}
+#contact .contact-availability{margin-top:1rem;}
+#contact .contact-links-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.35rem 1.5rem;}
+#contact .contact-link-row{padding:0.5rem 0;border:none !important;}
+#contact .contact-link-row:hover{padding-left:0.25rem;}
+#contact .clr-icon{width:30px;height:30px;border-radius:8px;}
+#contact .clr-icon svg{width:15px;height:15px;}
+#contact .clr-label{font-size:0.62rem;}
+#contact .clr-value{font-size:0.82rem;word-break:break-all;}
+#contact .clr-arrow{display:none;}
+@media(max-width:900px){#contact .contact-grid{grid-template-columns:1fr;gap:1.5rem;}}
+@media(max-width:600px){#contact .contact-links-grid{grid-template-columns:1fr;}}
+@media print{#all-pubs[hidden]{display:block !important;}.allpubs-toggle-wrap{display:none !important;}}
 </style>
 </head>
 <body>
@@ -468,11 +495,10 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
     <div class="section-header"><span class="section-num">01</span><h2 class="section-title">About</h2></div>
     <div class="about-body">
       <div class="about-text">
-        <p>I am a Research Associate at the Big Data Research Center, Department of Computer Engineering, Jeju National University, South Korea. I have defended my PhD in Electronic Engineering under the supervision of Prof. Do Hyeun Kim (degree conferred February 2027), supported by the Brain Korea (BK21) fully-funded scholarship. My thesis is titled <em>Inverse Material Design Based on Recursive Transfer Learning with Multi-Level Validation and Control</em>.</p>
-        <p>My research sits at the intersection of deep learning and applied sciences — developing AI-driven methods for computer vision tasks like object detection, monocular depth estimation, and long-range tracking (including leading the depth estimation work on a project funded by the Electronics and Telecommunications Research Institute, ETRI, Daejeon), alongside NLP applications such as text similarity, sarcasm detection, and essay scoring.</p>
-        <p>A significant strand of my work extends into Material Informatics, where I apply Transformer and AutoML-based inverse learning frameworks for ceramic material design and property prediction — including BaTiO₃-based ferroelectric ceramics, in collaboration with the Korea Institute of Ceramic Engineering and Technology (KICET).</p>
-        <p>With <span id="about-total">27</span> published and accepted papers across IEEE, Elsevier, Springer, Wiley, MDPI, Taylor & Francis, and PLOS ONE, I bring a track record of high-impact research. Prior to my PhD, I spent 5+ years in academia as a lecturer, lab engineer, and vice principal across institutions in Pakistan.</p>
-        <p class="about-funding"><strong>Funding:</strong> Brain Korea 21 (BK21), National Research Foundation of Korea &nbsp;·&nbsp; <strong>Collaborations:</strong> Electronics and Telecommunications Research Institute (ETRI), Daejeon; Korea Institute of Ceramic Engineering and Technology (KICET)</p>
+        <p>I am a <strong>Research Associate</strong> at the Big Data Research Center, Department of Computer Engineering, Jeju National University, where I defended my PhD in Electronic Engineering under Prof. Do Hyeun Kim (degree conferred February 2027; BK21 fully funded). My thesis, <em>Inverse Material Design Based on Recursive Transfer Learning with Multi-Level Validation and Control</em>, recommends complete processing recipes from target material properties.</p>
+        <p>I build deep learning methods that turn real-world data into reliable tools: long-range object detection and monocular depth estimation, where I led the depth estimation work on an <strong>ETRI-funded project</strong>; inverse design and data fusion for BaTiO₃-based ceramics with <strong>KICET</strong>; and NLP for text similarity, essay scoring, and sarcasm detection.</p>
+        <p>I have published <strong><span id="about-total">27</span> peer-reviewed journal papers</strong> (11 as first or co-first author) with IEEE, Elsevier, Springer, Wiley, MDPI, Taylor &amp; Francis, and PLOS, and bring <strong>5+ years</strong> of university teaching and academic leadership experience.</p>
+        <p class="about-funding"><strong>Funding:</strong> BK21, National Research Foundation of Korea &nbsp;·&nbsp; <strong>Collaborations:</strong> ETRI (Daejeon) · KICET</p>
       </div>
       <div class="about-facts">
         <div class="fact-row"><div class="fact-label">Position</div><div class="fact-value">Research Associate (Sep 2023 – Present)</div></div>
@@ -553,7 +579,8 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
         <div class="feat-links"><a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.70450" target="_blank" rel="noopener">Paper →</a></div>
       </div>
     </div>
-    <div class="featured-label" style="margin-top:2.5rem;">All Publications</div>
+    <div class="allpubs-toggle-wrap"><button type="button" id="allpubs-btn" class="allpubs-btn" aria-expanded="false" aria-controls="all-pubs">All Publications <span class="allpubs-count">(27)</span> <span class="allpubs-arrow">▾</span></button></div>
+    <div id="all-pubs" hidden>
 
     <!-- Stats centered -->
     <div class="pub-stats-wrap">
@@ -582,6 +609,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
     <!-- Publication list -->
     <div class="pub-list" id="pub-list"><div class="loading">Loading publications…</div></div>
     <div id="pub-pagination" style="display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap;margin-top:2rem;"></div>
+    </div>
   </div>
 </section>
 
@@ -829,8 +857,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
     <div class="contact-grid">
       <div>
         <div class="contact-desc">
-          <p>Open to research positions, faculty roles, postdoctoral opportunities, and active collaboration in AI, Machine Learning, and Computer Vision.</p>
-          <p>Currently based in Jeju, South Korea — targeting opportunities in the Middle East and Europe. Available from March 2027.</p>
+          <p>Open to postdoctoral, research, and faculty positions in AI, computer vision, and materials informatics. Based in Jeju, South Korea; available from March 2027.</p>
         </div>
         <div class="contact-availability">
           <span class="contact-avail-dot"></span>
@@ -878,7 +905,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
   </div>
 </section>
 
-<footer>© 2026 Muhammad Faseeh · Jeju National University · Publications updated from publications.xlsx</footer>
+<footer>© 2026 Muhammad Faseeh</footer>
 
 <script>
 const ORCID_ID = '0009-0008-2375-7803';
@@ -951,7 +978,7 @@ function detectRole(contribs){
 function renderPubs(d){
   const total=d.length;
   const first=d.filter(x=>x.FirstAuthor==='Yes'||x.FirstAuthor==='Equal').length;
-  const at=document.getElementById('about-total'); if(at) at.textContent=total;
+  const at=document.getElementById('about-total'); if(at) at.textContent=total; const ac=document.querySelector('.allpubs-count'); if(ac) ac.textContent='('+total+')';
   const yf=document.getElementById('year-filters');
   [...new Set(d.map(x=>x.Year).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>{
     const b=document.createElement('button'); b.className='pf-btn'; b.dataset.year=y; b.textContent=y; yf.appendChild(b);});
@@ -1116,6 +1143,16 @@ async function loadNews(){
   }catch(e){}
 }
 
+(function(){
+  const btn=document.getElementById('allpubs-btn'), box=document.getElementById('all-pubs');
+  if(!btn||!box) return;
+  btn.addEventListener('click',()=>{
+    const open=box.hasAttribute('hidden');
+    if(open){box.removeAttribute('hidden');}else{box.setAttribute('hidden','');}
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.classList.toggle('open',open);
+  });
+})();
 loadPubs();loadSkills();loadExp();loadAwards();loadNews();
 </script>
 </body>
