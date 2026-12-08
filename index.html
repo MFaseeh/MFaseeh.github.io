@@ -4,6 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Muhammad Faseeh — AI & ML Researcher</title>
+<meta name="description" content="Muhammad Faseeh — Research Associate, Big Data Research Center, Jeju National University. PhD in Electronic Engineering (defended). Computer vision, materials informatics, and NLP; 27 peer-reviewed journal papers." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mfaseeh.github.io/" />
+<meta property="og:title" content="Muhammad Faseeh — AI & ML Researcher" />
+<meta property="og:description" content="Research Associate, Jeju National University · PhD in Electronic Engineering (defended) · Computer Vision · Materials Informatics · NLP · 27 journal papers" />
+<meta property="og:image" content="https://mfaseeh.github.io/images/Faseeh.png" />
+<meta name="twitter:card" content="summary" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -313,6 +320,56 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
   .exp-item{grid-template-columns:1fr;gap:0.5rem;}
   .contact-grid{grid-template-columns:1fr;gap:2.5rem;}
 }
+
+/* RESEARCH THEMES */
+.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.theme-card{background:var(--off-white);border:1px solid var(--line);border-radius:16px;padding:1.75rem;border-top:3px solid var(--accent);}
+.th-1{border-top-color:#2563eb;}.th-2{border-top-color:#10b981;}.th-3{border-top-color:#8b5cf6;}
+.theme-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--ink);margin-bottom:0.6rem;}
+.theme-desc{font-size:0.88rem;line-height:1.65;color:var(--ink-muted);margin-bottom:0.9rem;}
+.theme-papers{font-size:0.78rem;color:var(--ink);line-height:1.5;}
+/* FEATURED PAPERS */
+.featured-label{font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem;}
+.featured-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+.feat-card{background:var(--off-white);border:1px solid var(--line);border-radius:14px;padding:1.35rem 1.5rem;}
+.feat-venue{font-size:0.75rem;color:var(--ink-muted);margin-bottom:0.45rem;}
+.feat-title{font-family:'Playfair Display',serif;font-size:1rem;line-height:1.45;color:var(--ink);margin-bottom:0.5rem;}
+.feat-role{font-size:0.78rem;font-weight:600;color:var(--ink);}
+.feat-links{margin-top:0.6rem;display:flex;gap:1rem;}
+.feat-links a{font-size:0.78rem;color:var(--accent);text-decoration:none;}
+.feat-badge{font-size:0.66rem;font-weight:600;border-radius:999px;padding:0.08rem 0.5rem;margin-left:0.3rem;}
+.feat-acc{color:#047857;background:#d1fae5;}
+.about-funding{font-size:0.85rem;color:var(--ink-muted);border-left:3px solid var(--accent);padding-left:0.9rem;margin-top:1rem;}
+@media(max-width:900px){
+  .themes-grid{grid-template-columns:1fr;}
+  .featured-grid{grid-template-columns:1fr;}
+  .nav-links{display:flex !important;gap:1.1rem;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{font-size:0.72rem;}
+}
+@media(max-width:600px){
+  nav{flex-wrap:wrap;row-gap:0.4rem;}
+  .hero-right{flex-direction:column;}
+  .photo-box{width:100%;max-width:260px;}
+  .teaching-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;}
+  .about-grid-6{grid-template-columns:1fr;}
+  .project-card{grid-template-columns:1fr;gap:0.75rem;padding:1.5rem;}
+  .pub-stats-row{flex-wrap:wrap;}
+  .pub-stat-item{padding:1rem 1.25rem;}
+}
+/* PRINT */
+@media print{
+  nav,.news-ticker-wrap,.icon-links,.pf-btn,#year-filters,.pagination,.contact-availability,.section-divider,footer{display:none !important;}
+  body{background:#fff !important;}
+  #hero,section{min-height:auto !important;}
+  section{padding:1rem 0 !important;}
+  #contact{background:#fff !important;color:#000 !important;}
+  #contact *{color:#000 !important;}
+  .project-card,.feat-card,.theme-card,.pub-item,.exp-item,.award-card{break-inside:avoid;box-shadow:none !important;}
+  a{color:#000 !important;text-decoration:none;}
+  .project-card:hover,.feat-card:hover{transform:none;}
+}
 </style>
 </head>
 <body>
@@ -321,10 +378,10 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
   <div class="nav-logo">Muhammad Faseeh</div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
-    <li><a href="#projects">Projects</a></li><li><a href="#lab">Lab</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#skills">Skills</a></li>
+    <li><a href="#teaching">Teaching</a></li>
     <li><a href="#experience">Experience</a></li>
-    <li><a href="#awards">Awards</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -358,7 +415,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
           <svg viewBox="0 0 24 24" fill="#A6CE39"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 14.5H9.3V9h1.5v7.5zm-.75-8.6a.94.94 0 110-1.88.94.94 0 010 1.88zM16 16.5h-1.5v-3.75c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v3.75H10V9h1.5v.9c.47-.6 1.2-1 2-1 1.38 0 2.5 1.12 2.5 2.5v5.1z"/></svg>
           ORCID
         </a>
-        <a href="mailto:faseeh@stu.jejunu.ac.kr" class="icon-link-btn">
+        <a href="mailto:ifaseeh1@gmail.com" class="icon-link-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
           Email
         </a>
@@ -384,10 +441,10 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 
   <!-- Stats -->
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num" id="s-total">—</div><div class="stat-label">Publications</div></div>
-    <div class="stat"><div class="stat-num" id="s-first">—</div><div class="stat-label">First Author</div></div>
+    <div class="stat"><div class="stat-num" id="s-total">27</div><div class="stat-label">Publications</div></div>
+    <div class="stat"><div class="stat-num" id="s-first">11</div><div class="stat-label">First / Co-First Author</div></div>
     <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
-    <div class="stat"><div class="stat-num" id="s-publishers">—</div><div class="stat-label">Publishers</div></div>
+    <div class="stat"><div class="stat-num" id="s-publishers">7</div><div class="stat-label">Publishers</div></div>
   </div>
 </section>
 </div>
@@ -414,7 +471,8 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
         <p>I am a Research Associate at the Big Data Research Center, Department of Computer Engineering, Jeju National University, South Korea. I have defended my PhD in Electronic Engineering under the supervision of Prof. Do Hyeun Kim (degree conferred February 2027), supported by the Brain Korea (BK21) fully-funded scholarship. My thesis is titled <em>Inverse Material Design Based on Recursive Transfer Learning with Multi-Level Validation and Control</em>.</p>
         <p>My research sits at the intersection of deep learning and applied sciences — developing AI-driven methods for computer vision tasks like object detection, monocular depth estimation, and long-range tracking (including leading the depth estimation work on a project funded by the Electronics and Telecommunications Research Institute, ETRI, Daejeon), alongside NLP applications such as text similarity, sarcasm detection, and essay scoring.</p>
         <p>A significant strand of my work extends into Material Informatics, where I apply Transformer and AutoML-based inverse learning frameworks for ceramic material design and property prediction — including BaTiO₃-based ferroelectric ceramics, in collaboration with the Korea Institute of Ceramic Engineering and Technology (KICET).</p>
-        <p>With <span id="about-total">26</span> published and accepted papers across IEEE, Elsevier, Springer, Wiley, MDPI, Taylor & Francis, and PLOS ONE, I bring a track record of high-impact research. Prior to my PhD, I spent 5+ years in academia as a lecturer, lab engineer, and vice principal across institutions in Pakistan.</p>
+        <p>With <span id="about-total">27</span> published and accepted papers across IEEE, Elsevier, Springer, Wiley, MDPI, Taylor & Francis, and PLOS ONE, I bring a track record of high-impact research. Prior to my PhD, I spent 5+ years in academia as a lecturer, lab engineer, and vice principal across institutions in Pakistan.</p>
+        <p class="about-funding"><strong>Funding:</strong> Brain Korea 21 (BK21), National Research Foundation of Korea &nbsp;·&nbsp; <strong>Collaborations:</strong> Electronics and Telecommunications Research Institute (ETRI), Daejeon; Korea Institute of Ceramic Engineering and Technology (KICET)</p>
       </div>
       <div class="about-facts">
         <div class="fact-row"><div class="fact-label">Position</div><div class="fact-value">Research Associate (Sep 2023 – Present)</div></div>
@@ -440,9 +498,62 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <div class="section-divider"></div>
 
 <!-- PUBLICATIONS -->
+<section id="research">
+  <div class="section-wrap">
+    <div class="section-header"><span class="section-num">02</span><h2 class="section-title">Research Themes</h2></div>
+    <div class="themes-grid">
+      <div class="theme-card th-1">
+        <div class="theme-title">Computer Vision</div>
+        <p class="theme-desc">Long-range object detection and tracking, monocular depth estimation, and synthetic data generation. Led the depth estimation work on an ETRI-funded project; created the DFar300 long-range detection dataset.</p>
+        <div class="theme-papers"><em>Advanced Intelligent Systems</em> · <em>Results in Engineering</em> · <em>IEEE Access</em> (×3, first author)</div>
+      </div>
+      <div class="theme-card th-2">
+        <div class="theme-title">Materials Informatics</div>
+        <p class="theme-desc">Forward prediction, inverse design, transfer learning, and multimodal data fusion for lead-free BaTiO₃-based piezoceramics, in collaboration with KICET, plus a GUI tool for experimental researchers.</p>
+        <div class="theme-papers"><em>Journal of Materiomics</em> (×2) · <em>Materials &amp; Design</em> · <em>Materials Today Communications</em></div>
+      </div>
+      <div class="theme-card th-3">
+        <div class="theme-title">Natural Language Processing</div>
+        <p class="theme-desc">Text similarity and duplicate question detection, automated essay scoring, sarcasm detection with LLMs and BERT, and explainable decision support for academic integrity.</p>
+        <div class="theme-papers"><em>Expert Systems with Applications</em> · <em>PLOS ONE</em> · <em>Mathematics</em> · <em>IEEE Access</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
 <section id="publications">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">02</span><h2 class="section-title">Publications</h2></div>
+    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Publications</h2></div>
+
+    <div class="featured-label">Featured Papers</div>
+    <div class="featured-grid">
+      <div class="feat-card">
+        <div class="feat-venue">Journal of Materiomics (Elsevier) · 2026 <span class="feat-badge feat-acc">Accepted</span></div>
+        <div class="feat-title">E2C-LFFNet: Late Feature Fusion-Based Network for Electroceramic Property Prediction</div>
+        <div class="feat-role">First author</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-venue">Materials Today Communications (Elsevier) · 2026</div>
+        <div class="feat-title">Processing–structure–property prediction in polycrystalline BaTiO₃ ceramics using experimental and computational data fusion</div>
+        <div class="feat-role">First author</div>
+        <div class="feat-links"><a href="https://www.sciencedirect.com/science/article/pii/S2352492826003880" target="_blank" rel="noopener">Paper →</a><a href="https://github.com/MFaseeh/Early-Feature-Fusion" target="_blank" rel="noopener">Code →</a></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-venue">Materials &amp; Design (Elsevier) · 2026</div>
+        <div class="feat-title">Multi-model machine learning framework for predicting material properties of BaTiO₃-based ferroelectric ceramics</div>
+        <div class="feat-role">Co-first author (equal contribution)</div>
+        <div class="feat-links"><a href="https://www.sciencedirect.com/science/article/pii/S0264127526009913" target="_blank" rel="noopener">Paper →</a><a href="https://github.com/MFaseeh/BaTiO3-ML-Property-Prediction" target="_blank" rel="noopener">Code →</a></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-venue">Advanced Intelligent Systems (Wiley) · 2026</div>
+        <div class="feat-title">Enhanced Monocular Depth Estimation Using ResNet Backbone and Multiscale Feature Decoding for Precise Object Distance Measurement</div>
+        <div class="feat-role">First author · ETRI-funded project</div>
+        <div class="feat-links"><a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.70450" target="_blank" rel="noopener">Paper →</a></div>
+      </div>
+    </div>
+    <div class="featured-label" style="margin-top:2.5rem;">All Publications</div>
 
     <!-- Stats centered -->
     <div class="pub-stats-wrap">
@@ -479,7 +590,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Research Projects</h2></div>
+    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Research Projects</h2></div>
     <div class="projects-grid">
 
       <!-- Project 1 -->
@@ -570,7 +681,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- LAB -->
 <section id="lab">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Research Lab</h2></div>
+    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Research Lab</h2></div>
     <div class="lab-grid">
       <div class="lab-card">
         <div class="lab-card-title">Big Data Research Center</div>
@@ -604,7 +715,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- TEACHING -->
 <section id="teaching">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Teaching</h2></div>
+    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Teaching</h2></div>
     <div class="teaching-grid">
       <div class="teaching-card">
         <div class="teaching-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
@@ -684,7 +795,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- SKILLS 3x2 -->
 <section id="skills">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Skills & Tools</h2></div>
+    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Skills & Tools</h2></div>
     <div class="skills-grid" id="skills-grid"><div class="loading">Loading…</div></div>
   </div>
 </section>
@@ -694,7 +805,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Experience</h2></div>
+    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Experience</h2></div>
     <div class="exp-list" id="exp-list"><div class="loading">Loading…</div></div>
   </div>
 </section>
@@ -704,7 +815,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- AWARDS -->
 <section id="awards">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Awards & Certifications</h2></div>
+    <div class="section-header"><span class="section-num">09</span><h2 class="section-title">Awards & Certifications</h2></div>
     <div class="awards-grid" id="awards-grid"><div class="loading">Loading…</div></div>
   </div>
 </section>
@@ -714,7 +825,7 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-wrap">
-    <div class="section-header"><span class="section-num">09</span><h2 class="section-title">Contact</h2></div>
+    <div class="section-header"><span class="section-num">10</span><h2 class="section-title">Contact</h2></div>
     <div class="contact-grid">
       <div>
         <div class="contact-desc">
@@ -727,17 +838,17 @@ footer{background:#0a0a0a;color:rgba(255,255,255,0.2);text-align:center;padding:
         </div>
       </div>
       <div class="contact-links-grid">
-        <a href="mailto:faseeh@stu.jejunu.ac.kr" class="contact-link-row">
-          <div class="clr-left">
-            <div class="clr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
-            <div><div class="clr-label">Academic Email</div><div class="clr-value">faseeh@stu.jejunu.ac.kr</div></div>
-          </div>
-          <span class="clr-arrow">→</span>
-        </a>
         <a href="mailto:ifaseeh1@gmail.com" class="contact-link-row">
           <div class="clr-left">
             <div class="clr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
-            <div><div class="clr-label">Personal Email</div><div class="clr-value">ifaseeh1@gmail.com</div></div>
+            <div><div class="clr-label">Email (preferred)</div><div class="clr-value">ifaseeh1@gmail.com</div></div>
+          </div>
+          <span class="clr-arrow">→</span>
+        </a>
+        <a href="mailto:faseeh@stu.jejunu.ac.kr" class="contact-link-row">
+          <div class="clr-left">
+            <div class="clr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
+            <div><div class="clr-label">University Email</div><div class="clr-value">faseeh@stu.jejunu.ac.kr</div></div>
           </div>
           <span class="clr-arrow">→</span>
         </a>
@@ -852,7 +963,7 @@ function renderPubs(d){
     <div class="pub-stat-item"><div class="psn">${first}</div><div class="psl">First Author</div></div>
     <div class="pub-stat-item"><div class="psn">${pubCount}</div><div class="psl">Publishers</div></div>`;
   document.getElementById('s-total').textContent=total;
-  document.getElementById('s-first').textContent=first>0?first:'—';
+  document.getElementById('s-first').textContent=first>0?first:'11';
   const spEl=document.getElementById('s-publishers');
   if(spEl) spEl.textContent=pubCount;
 
@@ -879,7 +990,7 @@ function renderPubs(d){
       const rc=p.FirstAuthor==='Yes'?'tag-first':p.FirstAuthor==='Equal'?'tag-equal':'tag-co';
       const rl2=p.RoleLabel||(p.FirstAuthor==='Yes'?'First Author':p.FirstAuthor==='Equal'?'Co-First Author':'Co-Author');
       const href=p.DOI?(/^https?:\/\//i.test(p.DOI)?p.DOI:'https://doi.org/'+p.DOI):'';
-      const doiLink=href?`<a href="${href}" target="_blank" rel="noopener" style="font-size:0.75rem;color:var(--accent);margin-left:0.5rem;">Paper →</a>`:'';
+      const doiLink=(href?`<a href="${href}" target="_blank" rel="noopener" style="font-size:0.75rem;color:var(--accent);margin-left:0.5rem;">Paper →</a>`:'')+(p.Code?`<a href="${p.Code}" target="_blank" rel="noopener" style="font-size:0.75rem;color:var(--accent);margin-left:0.5rem;">Code →</a>`:'');
       return `<div class="pub-item">
         <div class="pub-num">${String(start+i+1).padStart(2,'0')}</div>
         <div><div class="pub-t">${p.Title}${p.Status?` <span style="font-size:0.7rem;font-weight:600;color:#047857;background:#d1fae5;border-radius:999px;padding:0.1rem 0.55rem;margin-left:0.4rem;white-space:nowrap;">${p.Status}</span>`:''}${doiLink}</div>${p.Authors?`<div class="pub-m" style="margin-bottom:0.15rem;">${p.Authors}</div>`:''}<div class="pub-m">${p.Publication}${p.Publisher?' · '+p.Publisher:''}</div></div>
@@ -933,7 +1044,7 @@ async function loadPubs(){
       const doi=String(r.DOI).trim();
       return {Title:esc(String(r.Title).trim()), Authors:esc(r.Authors).replace(/M\. Faseeh/g,'<strong>M. Faseeh</strong>'),
         Publication:esc(r.Journal), Publisher:esc(r.Publisher), Year:String(r.Year).trim(),
-        FirstAuthor:fa, RoleLabel:esc(String(r.Role).trim()||'Co-Author'), DOI:esc(doi), Status:esc(String(r.Status??'').trim())};
+        FirstAuthor:fa, RoleLabel:esc(String(r.Role).trim()||'Co-Author'), DOI:esc(doi), Status:esc(String(r.Status??'').trim()), Code:esc(String(r.Code??'').trim())};
     });
     if(!works.length) throw new Error('The Publications sheet is empty');
     renderPubs(works);
